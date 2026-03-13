@@ -1,0 +1,775 @@
+{
+  "targets": [
+    {
+      "isStage": true,
+      "name": "Stage",
+      "variables": {
+        "score": ["score", "得分"],
+        "lives": ["lives", "生命"]
+      },
+      "lists": {},
+      "broadcasts": {
+        "gameover": ["gameover", "游戏结束"],
+        "shoot": ["shoot", "发射子弹"]
+      },
+      "blocks": {
+        "whenGreenFlag": {
+          "opcode": "event_whenflagclicked",
+          "next": "init_game",
+          "x": 0,
+          "y": 0
+        },
+        "init_game": {
+          "opcode": "data_setvariableto",
+          "inputs": {
+            "VALUE": {
+              "shadow": {
+                "opcode": "math_number",
+                "fields": {
+                  "NUM": [0, "NUM"]
+                }
+              }
+            }
+          },
+          "fields": {
+            "VARIABLE": ["score", "score"]
+          },
+          "next": "init_lives",
+          "x": 0,
+          "y": 40
+        },
+        "init_lives": {
+          "opcode": "data_setvariableto",
+          "inputs": {
+            "VALUE": {
+              "shadow": {
+                "opcode": "math_number",
+                "fields": {
+                  "NUM": [3, "NUM"]
+                }
+              }
+            }
+          },
+          "fields": {
+            "VARIABLE": ["lives", "lives"]
+          },
+          "next": "start_music",
+          "x": 0,
+          "y": 80
+        },
+        "start_music": {
+          "opcode": "sound_playuntildone",
+          "inputs": {
+            "SOUND_MENU": {
+              "shadow": {
+                "opcode": "sound_sounds_menu",
+                "fields": {
+                  "SOUND_MENU": ["Laser"]
+                }
+              }
+            }
+          },
+          "x": 0,
+          "y": 120
+        },
+        "broadcast_gameover": {
+          "opcode": "event_broadcast",
+          "inputs": {
+            "BROADCAST_INPUT": {
+              "shadow": {
+                "opcode": "event_broadcast_menu",
+                "fields": {
+                  "BROADCAST_OPTION": ["gameover"]
+                }
+              }
+            }
+          },
+          "x": 0,
+          "y": 160
+        }
+      },
+      "currentCostume": 0,
+      "costumes": [
+        {
+          "assetId": "b383a3a8c4d0d2a8a0f5e5c5f5e5c5f5",
+          "name": "背景",
+          "dataFormat": "svg",
+          "bitmapResolution": 1,
+          "rotationCenterX": 240,
+          "rotationCenterY": 180
+        }
+      ],
+      "sounds": [
+        {
+          "assetId": "83a5d2a8c4d0d2a8a0f5e5c5f5e5c5f5",
+          "name": "Laser",
+          "dataFormat": "wav",
+          "rate": 22050,
+          "sampleCount": 1024
+        }
+      ],
+      "volume": 100,
+      "layerOrder": 0,
+      "tempo": 60,
+      "videoTransparency": 50,
+      "videoState": "on",
+      "textToSpeechLanguage": null
+    },
+    {
+      "isStage": false,
+      "name": "Player",
+      "variables": {},
+      "lists": {},
+      "broadcasts": {},
+      "blocks": {
+        "whenGreenFlag_player": {
+          "opcode": "event_whenflagclicked",
+          "next": "player_init",
+          "x": 0,
+          "y": 0
+        },
+        "player_init": {
+          "opcode": "motion_gotoxy",
+          "inputs": {
+            "X": {
+              "shadow": {
+                "opcode": "math_number",
+                "fields": {
+                  "NUM": [0, "NUM"]
+                }
+              }
+            },
+            "Y": {
+              "shadow": {
+                "opcode": "math_number",
+                "fields": {
+                  "NUM": [-150, "NUM"]
+                }
+              }
+            }
+          },
+          "next": "player_show",
+          "x": 0,
+          "y": 40
+        },
+        "player_show": {
+          "opcode": "looks_show",
+          "next": "player_forever",
+          "x": 0,
+          "y": 80
+        },
+        "player_forever": {
+          "opcode": "control_forever",
+          "inputs": {
+            "SUBSTACK": {
+              "block": "check_right"
+            }
+          },
+          "x": 0,
+          "y": 120
+        },
+        "check_right": {
+          "opcode": "control_if",
+          "inputs": {
+            "CONDITION": {
+              "block": "key_right_pressed"
+            },
+            "SUBSTACK": {
+              "block": "move_right"
+            }
+          },
+          "next": "check_left",
+          "x": 0,
+          "y": 160
+        },
+        "key_right_pressed": {
+          "opcode": "sensing_keypressed",
+          "fields": {
+            "KEY_OPTION": ["right arrow"]
+          }
+        },
+        "move_right": {
+          "opcode": "motion_changexby",
+          "inputs": {
+            "DX": {
+              "shadow": {
+                "opcode": "math_number",
+                "fields": {
+                  "NUM": [10, "NUM"]
+                }
+              }
+            }
+          }
+        },
+        "check_left": {
+          "opcode": "control_if",
+          "inputs": {
+            "CONDITION": {
+              "block": "key_left_pressed"
+            },
+            "SUBSTACK": {
+              "block": "move_left"
+            }
+          },
+          "next": "check_space",
+          "x": 0,
+          "y": 200
+        },
+        "key_left_pressed": {
+          "opcode": "sensing_keypressed",
+          "fields": {
+            "KEY_OPTION": ["left arrow"]
+          }
+        },
+        "move_left": {
+          "opcode": "motion_changexby",
+          "inputs": {
+            "DX": {
+              "shadow": {
+                "opcode": "math_number",
+                "fields": {
+                  "NUM": [-10, "NUM"]
+                }
+              }
+            }
+          }
+        },
+        "check_space": {
+          "opcode": "control_if",
+          "inputs": {
+            "CONDITION": {
+              "block": "key_space_pressed"
+            },
+            "SUBSTACK": {
+              "block": "create_clone"
+            }
+          },
+          "next": "stay_in_bounds",
+          "x": 0,
+          "y": 240
+        },
+        "key_space_pressed": {
+          "opcode": "sensing_keypressed",
+          "fields": {
+            "KEY_OPTION": ["space"]
+          }
+        },
+        "create_clone": {
+          "opcode": "control_create_clone_of",
+          "inputs": {
+            "CLONE_OPTION": {
+              "shadow": {
+                "opcode": "control_create_clone_of_menu",
+                "fields": {
+                  "CLONE_OPTION": ["Bullet"]
+                }
+              }
+            }
+          }
+        },
+        "stay_in_bounds": {
+          "opcode": "control_if",
+          "inputs": {
+            "CONDITION": {
+              "block": "check_x_bounds"
+            },
+            "SUBSTACK": {
+              "block": "set_x_bounds"
+            }
+          },
+          "x": 0,
+          "y": 280
+        },
+        "check_x_bounds": {
+          "opcode": "operator_gt",
+          "inputs": {
+            "OPERAND1": {
+              "block": "get_x_position"
+            },
+            "OPERAND2": {
+              "shadow": {
+                "opcode": "math_number",
+                "fields": {
+                  "NUM": [220, "NUM"]
+                }
+              }
+            }
+          }
+        },
+        "get_x_position": {
+          "opcode": "motion_xposition"
+        },
+        "set_x_bounds": {
+          "opcode": "motion_setx",
+          "inputs": {
+            "X": {
+              "shadow": {
+                "opcode": "math_number",
+                "fields": {
+                  "NUM": [220, "NUM"]
+                }
+              }
+            }
+          }
+        }
+      },
+      "currentCostume": 0,
+      "costumes": [
+        {
+          "assetId": "player_costume_001",
+          "name": "player",
+          "dataFormat": "svg",
+          "bitmapResolution": 1,
+          "rotationCenterX": 25,
+          "rotationCenterY": 25
+        }
+      ],
+      "sounds": [],
+      "volume": 100,
+      "layerOrder": 1,
+      "visible": true,
+      "x": 0,
+      "y": -150,
+      "size": 100,
+      "direction": 0,
+      "draggable": false,
+      "rotationStyle": "all around"
+    },
+    {
+      "isStage": false,
+      "name": "Bullet",
+      "variables": {},
+      "lists": {},
+      "broadcasts": {},
+      "blocks": {
+        "whenStartAsClone": {
+          "opcode": "event_whenstartassprite",
+          "next": "bullet_init",
+          "x": 0,
+          "y": 0
+        },
+        "bullet_init": {
+          "opcode": "motion_sety",
+          "inputs": {
+            "Y": {
+              "shadow": {
+                "opcode": "math_number",
+                "fields": {
+                  "NUM": [-130, "NUM"]
+                }
+              }
+            }
+          },
+          "next": "bullet_show",
+          "x": 0,
+          "y": 40
+        },
+        "bullet_show": {
+          "opcode": "looks_show",
+          "next": "bullet_repeat",
+          "x": 0,
+          "y": 80
+        },
+        "bullet_repeat": {
+          "opcode": "control_repeat",
+          "inputs": {
+            "TIMES": {
+              "shadow": {
+                "opcode": "math_number",
+                "fields": {
+                  "NUM": [50, "NUM"]
+                }
+              }
+            },
+            "SUBSTACK": {
+              "block": "bullet_move"
+            }
+          },
+          "next": "bullet_delete",
+          "x": 0,
+          "y": 120
+        },
+        "bullet_move": {
+          "opcode": "motion_changeyby",
+          "inputs": {
+            "DY": {
+              "shadow": {
+                "opcode": "math_number",
+                "fields": {
+                  "NUM": [15, "NUM"]
+                }
+              }
+            }
+          },
+          "next": "bullet_wait",
+          "x": 0,
+          "y": 160
+        },
+        "bullet_wait": {
+          "opcode": "control_wait",
+          "inputs": {
+            "DURATION": {
+              "shadow": {
+                "opcode": "math_number",
+                "fields": {
+                  "NUM": [0.05, "NUM"]
+                }
+              }
+            }
+          }
+        },
+        "bullet_delete": {
+          "opcode": "control_delete_this_clone"
+        }
+      },
+      "currentCostume": 0,
+      "costumes": [
+        {
+          "assetId": "bullet_costume_001",
+          "name": "bullet",
+          "dataFormat": "svg",
+          "bitmapResolution": 1,
+          "rotationCenterX": 5,
+          "rotationCenterY": 15
+        }
+      ],
+      "sounds": [],
+      "volume": 100,
+      "layerOrder": 2,
+      "visible": false,
+      "x": 0,
+      "y": 0,
+      "size": 100,
+      "direction": 0,
+      "draggable": false,
+      "rotationStyle": "all around"
+    },
+    {
+      "isStage": false,
+      "name": "Enemy",
+      "variables": {},
+      "lists": {},
+      "broadcasts": {},
+      "blocks": {
+        "whenGreenFlag_enemy": {
+          "opcode": "event_whenflagclicked",
+          "next": "enemy_init",
+          "x": 0,
+          "y": 0
+        },
+        "enemy_init": {
+          "opcode": "motion_gotoxy",
+          "inputs": {
+            "X": {
+              "shadow": {
+                "opcode": "math_number",
+                "fields": {
+                  "NUM": [0, "NUM"]
+                }
+              }
+            },
+            "Y": {
+              "shadow": {
+                "opcode": "math_number",
+                "fields": {
+                  "NUM": [150, "NUM"]
+                }
+              }
+            }
+          },
+          "next": "enemy_hide",
+          "x": 0,
+          "y": 40
+        },
+        "enemy_hide": {
+          "opcode": "looks_hide",
+          "next": "enemy_forever",
+          "x": 0,
+          "y": 80
+        },
+        "enemy_forever": {
+          "opcode": "control_forever",
+          "inputs": {
+            "SUBSTACK": {
+              "block": "enemy_create_clone"
+            }
+          },
+          "x": 0,
+          "y": 120
+        },
+        "enemy_create_clone": {
+          "opcode": "control_create_clone_of",
+          "inputs": {
+            "CLONE_OPTION": {
+              "shadow": {
+                "opcode": "control_create_clone_of_menu",
+                "fields": {
+                  "CLONE_OPTION": ["_myself_"]
+                }
+              }
+            }
+          },
+          "next": "enemy_wait",
+          "x": 0,
+          "y": 160
+        },
+        "enemy_wait": {
+          "opcode": "control_wait",
+          "inputs": {
+            "DURATION": {
+              "shadow": {
+                "opcode": "math_number",
+                "fields": {
+                  "NUM": [2, "NUM"]
+                }
+              }
+            }
+          }
+        },
+        "whenStartAsClone_enemy": {
+          "opcode": "event_whenstartassprite",
+          "next": "clone_init",
+          "x": 200,
+          "y": 0
+        },
+        "clone_init": {
+          "opcode": "motion_setx",
+          "inputs": {
+            "X": {
+              "shadow": {
+                "opcode": "math_number",
+                "fields": {
+                  "NUM": [0, "NUM"]
+                }
+              }
+            }
+          },
+          "next": "clone_set_y",
+          "x": 200,
+          "y": 40
+        },
+        "clone_set_y": {
+          "opcode": "motion_sety",
+          "inputs": {
+            "Y": {
+              "shadow": {
+                "opcode": "math_number",
+                "fields": {
+                  "NUM": [150, "NUM"]
+                }
+              }
+            }
+          },
+          "next": "clone_show",
+          "x": 200,
+          "y": 80
+        },
+        "clone_show": {
+          "opcode": "looks_show",
+          "next": "clone_repeat_move",
+          "x": 200,
+          "y": 120
+        },
+        "clone_repeat_move": {
+          "opcode": "control_repeat_until",
+          "inputs": {
+            "CONDITION": {
+              "block": "check_touch_player"
+            },
+            "SUBSTACK": {
+              "block": "clone_move_down"
+            }
+          },
+          "next": "clone_check_touch",
+          "x": 200,
+          "y": 160
+        },
+        "clone_move_down": {
+          "opcode": "motion_changeyby",
+          "inputs": {
+            "DY": {
+              "shadow": {
+                "opcode": "math_number",
+                "fields": {
+                  "NUM": [-3, "NUM"]
+                }
+              }
+            }
+          },
+          "next": "clone_move_horizontal",
+          "x": 200,
+          "y": 200
+        },
+        "clone_move_horizontal": {
+          "opcode": "motion_changexby",
+          "inputs": {
+            "DX": {
+              "shadow": {
+                "opcode": "math_number",
+                "fields": {
+                  "NUM": [2, "NUM"]
+                }
+              }
+            }
+          },
+          "next": "clone_wait",
+          "x": 200,
+          "y": 240
+        },
+        "clone_wait": {
+          "opcode": "control_wait",
+          "inputs": {
+            "DURATION": {
+              "shadow": {
+                "opcode": "math_number",
+                "fields": {
+                  "NUM": [0.02, "NUM"]
+                }
+              }
+            }
+          }
+        },
+        "check_touch_player": {
+          "opcode": "operator_or",
+          "inputs": {
+            "OPERAND1": {
+              "block": "check_touch_player_block"
+            },
+            "OPERAND2": {
+              "block": "check_y_bottom"
+            }
+          }
+        },
+        "check_touch_player_block": {
+          "opcode": "sensing_touchingobject",
+          "inputs": {
+            "TOUCHINGOBJECTMENU": {
+              "shadow": {
+                "opcode": "sensing_touchingobjectmenu",
+                "fields": {
+                  "TOUCHINGOBJECTMENU": ["Player"]
+                }
+              }
+            }
+          }
+        },
+        "check_y_bottom": {
+          "opcode": "operator_lt",
+          "inputs": {
+            "OPERAND1": {
+              "block": "get_y_position"
+            },
+            "OPERAND2": {
+              "shadow": {
+                "opcode": "math_number",
+                "fields": {
+                  "NUM": [-160, "NUM"]
+                }
+              }
+            }
+          }
+        },
+        "get_y_position": {
+          "opcode": "motion_yposition"
+        },
+        "clone_check_touch": {
+          "opcode": "control_if_else",
+          "inputs": {
+            "CONDITION": {
+              "block": "check_touch_player_block"
+            },
+            "SUBSTACK": {
+              "block": "lose_life"
+            },
+            "SUBSTACK2": {
+              "block": "delete_clone"
+            }
+          },
+          "x": 200,
+          "y": 280
+        },
+        "lose_life": {
+          "opcode": "data_changevariableby",
+          "inputs": {
+            "VALUE": {
+              "shadow": {
+                "opcode": "math_number",
+                "fields": {
+                  "NUM": [-1, "NUM"]
+                }
+              }
+            }
+          },
+          "fields": {
+            "VARIABLE": ["lives", "lives"]
+          },
+          "next": "delete_clone",
+          "x": 200,
+          "y": 320
+        },
+        "delete_clone": {
+          "opcode": "control_delete_this_clone"
+        }
+      },
+      "currentCostume": 0,
+      "costumes": [
+        {
+          "assetId": "enemy_costume_001",
+          "name": "enemy",
+          "dataFormat": "svg",
+          "bitmapResolution": 1,
+          "rotationCenterX": 30,
+          "rotationCenterY": 30
+        }
+      ],
+      "sounds": [],
+      "volume": 100,
+      "layerOrder": 3,
+      "visible": true,
+      "x": 0,
+      "y": 150,
+      "size": 100,
+      "direction": 90,
+      "draggable": false,
+      "rotationStyle": "all around"
+    }
+  ],
+  "monitors": [
+    {
+      "id": "score",
+      "mode": "default",
+      "opcode": "data_variable",
+      "params": {
+        "VARIABLE": "score"
+      },
+      "spriteName": "Stage",
+      "value": 0,
+      "visible": true,
+      "x": 200,
+      "y": 100,
+      "width": 60,
+      "height": 30
+    },
+    {
+      "id": "lives",
+      "mode": "default",
+      "opcode": "data_variable",
+      "params": {
+        "VARIABLE": "lives"
+      },
+      "spriteName": "Stage",
+      "value": 3,
+      "visible": true,
+      "x": 200,
+      "y": 140,
+      "width": 60,
+      "height": 30
+    }
+  ],
+  "extensions": [],
+  "meta": {
+    "semVer": "3.0.0",
+    "vm": "0.2.0",
+    "agent": "Scratch 3.0"
+  }
+}

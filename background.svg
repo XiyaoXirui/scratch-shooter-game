@@ -1,0 +1,25 @@
+<svg version="1.1" width="480" height="360" viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="spaceGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0a2e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1a1a4e;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="480" height="360" fill="url(#spaceGradient)"/>
+  <circle cx="50" cy="40" r="1.5" fill="#FFFFFF" opacity="0.8"/>
+  <circle cx="120" cy="80" r="1" fill="#FFFFFF" opacity="0.6"/>
+  <circle cx="200" cy="50" r="1.5" fill="#FFFFFF" opacity="0.7"/>
+  <circle cx="280" cy="100" r="1" fill="#FFFFFF" opacity="0.5"/>
+  <circle cx="350" cy="60" r="1.5" fill="#FFFFFF" opacity="0.8"/>
+  <circle cx="420" cy="90" r="1" fill="#FFFFFF" opacity="0.6"/>
+  <circle cx="80" cy="150" r="1" fill="#FFFFFF" opacity="0.5"/>
+  <circle cx="180" cy="200" r="1.5" fill="#FFFFFF" opacity="0.7"/>
+  <circle cx="300" cy="180" r="1" fill="#FFFFFF" opacity="0.6"/>
+  <circle cx="400" cy="220" r="1.5" fill="#FFFFFF" opacity="0.8"/>
+  <circle cx="100" cy="280" r="1" fill="#FFFFFF" opacity="0.5"/>
+  <circle cx="250" cy="300" r="1.5" fill="#FFFFFF" opacity="0.7"/>
+  <circle cx="380" cy="320" r="1" fill="#FFFFFF" opacity="0.6"/>
+  <circle cx="60" cy="320" r="1.5" fill="#4A90D9" opacity="0.4"/>
+  <circle cx="450" cy="150" r="2" fill="#FF6666" opacity="0.5"/>
+  <circle cx="30" cy="200" r="1.5" fill="#66FF66" opacity="0.4"/>
+</svg>
